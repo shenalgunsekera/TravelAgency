@@ -1,0 +1,193 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── CSS Custom Properties ─────────────────────────────────── */
+@layer base {
+  :root {
+    --bg:           253 250 246;   /* warm white */
+    --bg-2:         248 242 234;   /* warm cream */
+    --surface:      255 255 255;
+    --surface-2:    244 236 226;
+    --border:       232 218 202;
+    --border-light: 244 234 222;
+    --text:         38 20 8;       /* warm dark brown */
+    --text-muted:   138 108 76;
+    --text-subtle:  190 164 136;
+    --primary:      255 139 90;    /* #FF8B5A orange */
+    --primary-mid:  255 90 90;     /* #FF5A5A coral */
+    --primary-light:255 180 140;
+    --primary-pale: 255 244 238;
+    --accent:       255 212 90;    /* #FFD45A amber */
+    --accent-pale:  255 250 220;
+  }
+
+  * {
+    border-color: rgb(var(--border));
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: rgb(var(--bg));
+    color:            rgb(var(--text));
+    font-family:      var(--font-jakarta), system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: rgb(var(--primary) / 0.18);
+    color: rgb(var(--primary-mid));
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-jakarta), system-ui, sans-serif;
+    font-weight: 700;
+    line-height: 1.15;
+  }
+}
+
+/* ─── Component Utilities ───────────────────────────────────── */
+@layer components {
+
+  /* ── Layout */
+  .container-wide   { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 xl:px-12; }
+  .container-narrow { @apply mx-auto w-full max-w-4xl px-4 sm:px-6 lg:px-8; }
+  .section-pad      { @apply py-20 lg:py-28; }
+  .section-pad-sm   { @apply py-14 lg:py-20; }
+
+  /* ── Colour tokens */
+  .bg-page       { background-color: rgb(var(--bg)); }
+  .bg-page-2     { background-color: rgb(var(--bg-2)); }
+  .bg-surface    { background-color: rgb(var(--surface)); }
+  .bg-surface-2  { background-color: rgb(var(--surface-2)); }
+  .text-base-content   { color: rgb(var(--text)); }
+  .text-muted-content  { color: rgb(var(--text-muted)); }
+  .text-subtle-content { color: rgb(var(--text-subtle)); }
+  .border-default { border-color: rgb(var(--border)); }
+
+  /* ── Buttons */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl font-semibold
+           transition-all duration-200 focus-visible:outline-none focus-visible:ring-2
+           focus-visible:ring-forest-400 focus-visible:ring-offset-2
+           disabled:pointer-events-none disabled:opacity-50 select-none;
+  }
+  .btn-primary {
+    @apply btn bg-forest-600 text-white hover:bg-forest-700 active:scale-[0.98] shadow-sm hover:shadow-glow;
+  }
+  .btn-outline {
+    @apply btn border-2 border-forest-600 text-forest-600 hover:bg-forest-600 hover:text-white active:scale-[0.98];
+  }
+  .btn-ghost {
+    @apply btn text-sand-700 hover:bg-sand-100 active:scale-[0.98];
+  }
+  .btn-accent {
+    @apply btn bg-gold-400 text-sand-950 hover:bg-gold-500 shadow-sm hover:shadow-gold active:scale-[0.98];
+  }
+  .btn-white {
+    @apply btn bg-white text-forest-700 hover:bg-sand-50 shadow-soft active:scale-[0.98];
+  }
+  .btn-sm  { @apply px-4 py-2 text-sm rounded-lg; }
+  .btn-md  { @apply px-5 py-2.5 text-sm; }
+  .btn-lg  { @apply px-7 py-3.5 text-base; }
+  .btn-xl  { @apply px-8 py-4 text-lg; }
+
+  /* ── Cards */
+  .card {
+    @apply rounded-2xl bg-surface border border-default overflow-hidden transition-all duration-300;
+  }
+  .card-hover {
+    @apply card hover:shadow-lift hover:-translate-y-1;
+  }
+  .card-glass {
+    @apply rounded-2xl backdrop-blur-xl border border-white/30 bg-white/70;
+  }
+
+  /* ── Inputs */
+  .input {
+    @apply w-full rounded-xl border border-default bg-surface px-4 py-3 text-sm
+           text-base-content placeholder:text-subtle-content
+           focus:outline-none focus:ring-2 focus:ring-forest-400 focus:border-transparent
+           transition-all duration-200;
+  }
+  .label {
+    @apply block text-sm font-medium text-base-content mb-1.5;
+  }
+
+  /* ── Eyebrow label */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em]
+           text-forest-600;
+  }
+  .eyebrow-dot {
+    @apply w-1.5 h-1.5 rounded-full bg-current;
+  }
+
+  /* ── Gradient text */
+  .text-gradient {
+    @apply bg-gradient-to-r from-forest-600 via-forest-400 to-gold-400
+           bg-clip-text text-transparent;
+  }
+  .text-gradient-gold {
+    @apply bg-gradient-to-r from-gold-400 to-gold-600 bg-clip-text text-transparent;
+  }
+
+  /* ── Tags */
+  .tag {
+    @apply inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold;
+  }
+  .tag-green {
+    @apply tag bg-forest-50 text-forest-700;
+  }
+  .tag-gold {
+    @apply tag bg-gold-50 text-gold-700;
+  }
+  .tag-sand {
+    @apply tag bg-sand-100 text-sand-700;
+  }
+
+  /* ── Divider */
+  .divider {
+    @apply w-full h-px;
+    background: linear-gradient(to right, transparent, rgb(var(--border)), transparent);
+  }
+
+  /* ── Floating navbar */
+  .navbar-glass {
+    backdrop-filter: blur(20px) saturate(1.6);
+    background: rgba(255, 255, 255, 0.82);
+    box-shadow: 0 8px 40px -8px rgba(0,0,0,0.10), 0 0 0 1px rgba(255,255,255,0.7);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+  }
+
+  /* ── Image overlays */
+  .overlay-bottom {
+    background: linear-gradient(to top, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.3) 50%, transparent 100%);
+  }
+  .overlay-left {
+    background: linear-gradient(to right, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.2) 60%, transparent 100%);
+  }
+}
+
+/* ─── Utilities ──────────────────────────────────────────────── */
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar { display: none; }
+
+  .writing-vertical { writing-mode: vertical-rl; }
+
+  .delay-100 { animation-delay: 100ms; }
+  .delay-200 { animation-delay: 200ms; }
+  .delay-300 { animation-delay: 300ms; }
+  .delay-400 { animation-delay: 400ms; }
+  .delay-500 { animation-delay: 500ms; }
+
+  .fill-mode-both { animation-fill-mode: both; }
+}

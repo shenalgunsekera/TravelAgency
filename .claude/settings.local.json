@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node -p \"require\\('d:/Travel Agency/node_modules/babel-preset-expo/package.json'\\).version\")",
+      "Bash(node -p \"require\\('d:/Travel Agency/node_modules/expo-router/package.json'\\).version\")",
+      "Bash(node -p \"require\\('d:/Travel Agency/node_modules/react-native-reanimated/plugin/index.js'\\)\")",
+      "Bash(node -p \"JSON.stringify\\(require\\('d:/Travel Agency/node_modules/react-native-reanimated/package.json'\\).dependencies, null, 2\\)\")",
+      "Bash(node -p \"JSON.stringify\\(require\\('d:/Travel Agency/node_modules/react-native-reanimated/package.json'\\).peerDependencies, null, 2\\)\")",
+      "Bash(node -e \"process.stdin.resume\\(\\);let d='';process.stdin.on\\('data',c=>d+=c\\);process.stdin.on\\('end',\\(\\)=>{const v=JSON.parse\\(d\\);const stable=v.filter\\(x=>!x.includes\\('rc'\\)&&!x.includes\\('beta'\\)&&!x.includes\\('canary'\\)\\);console.log\\(stable.join\\('\\\\n'\\)\\);}\\)\")",
+      "Bash(timeout 25 npx expo start --port 8082 --clear)",
+      "Bash(node -p \"JSON.stringify\\(require\\('d:/Travel Agency/node_modules/react-native-worklets/package.json'\\).exports, null, 2\\)\")",
+      "Bash(node -p \"require\\('d:/Travel Agency/node_modules/react-native-worklets/plugin/index.js'\\).toString\\(\\).slice\\(0,50\\)\")",
+      "Bash(node -p \"require\\('d:/Travel Agency/node_modules/react-native-worklets/package.json'\\).version\")",
+      "Bash(node -e \"const fs=require\\('fs'\\); const lines=fs.readFileSync\\('d:/Travel Agency/node_modules/react-native-reanimated/plugin/index.js','utf8'\\).split\\('\\\\n'\\); console.log\\(lines.slice\\(0,5\\).join\\('\\\\n'\\)\\);\")",
+      "Bash(node -p \"require\\('d:/Travel Agency/apps/mobile/node_modules/react-native-worklets/package.json'\\).version\")",
+      "Bash(node -e \"const b=require\\('d:/Travel Agency/node_modules/babel-preset-expo/build/index.js'\\); console.log\\(b.toString\\(\\).slice\\(280,400\\)\\)\")",
+      "Bash(timeout 30 npx expo start --port 8082 --clear)",
+      "Bash(timeout 45 npx expo start --port 8082 --clear)",
+      "Bash(timeout 50 npx expo start --port 8082 --clear)",
+      "Bash(timeout 30 npx expo export --platform android)",
+      "Bash(node -e \"process.stdin.resume\\(\\);let d='';process.stdin.on\\('data',c=>d+=c\\);process.stdin.on\\('end',\\(\\)=>{const v=JSON.parse\\(d\\);const stable=v.filter\\(x=>!x.includes\\('canary'\\)&&!x.includes\\('rc'\\)\\);console.log\\(stable.slice\\(-5\\).join\\('\\\\n'\\)\\);}\\)\")",
+      "Bash(node -e \"process.stdin.resume\\(\\);let d='';process.stdin.on\\('data',c=>d+=c\\);process.stdin.on\\('end',\\(\\)=>{console.log\\(d.slice\\(0,1500\\)\\);}\\);\")",
+      "Bash(node -e \"process.stdin.resume\\(\\);let d='';process.stdin.on\\('data',c=>d+=c\\);process.stdin.on\\('end',\\(\\)=>{console.log\\(d\\);}\\)\")",
+      "Bash(xargs grep:*)",
+      "Bash(xargs sed:*)",
+      "Bash(npm run:*)",
+      "Bash(netstat -ano)",
+      "Read(//d/Travel Agency/apps/web/**)",
+      "Bash(xargs -r taskkill //F //PID)"
+    ]
+  }
+}

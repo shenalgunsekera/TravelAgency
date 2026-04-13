@@ -1,0 +1,54 @@
+{
+  "expo": {
+    "name": "Serendib Travel",
+    "slug": "serendib-travel",
+    "version": "1.0.0",
+    "sdkVersion": "54.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "serendib",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/images/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#080D19"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.serendibtravel.app",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Used for profile photos",
+        "NSLocationWhenInUseUsageDescription": "Used to show nearby attractions"
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/adaptive-icon.png",
+        "backgroundColor": "#080D19"
+      },
+      "package": "com.serendibtravel.app"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static",
+      "favicon": "./assets/images/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/splash.png",
+          "imageWidth": 200,
+          "resizeMode": "contain",
+          "backgroundColor": "#080D19"
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
